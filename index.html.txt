@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <title>Tuổi trẻ Bắc Đông Quan - Kỳ vọng</title>
+  <style>
+    body { font-family: sans-serif; max-width: 500px; margin: auto; padding: 20px; }
+    .box { margin-bottom: 20px; }
+    img { max-width: 100%; }
+  </style>
+</head>
+<body>
+
+<h2>TẠO ẢNH KỲ VỌNG</h2>
+
+<div class="box">
+  <label>Chọn ảnh:</label>
+  <input type="file" id="photo">
+</div>
+
+<div class="box">
+  <label>Họ và tên:</label>
+  <input type="text" id="name" style="width: 100%;">
+</div>
+
+<div class="box">
+  <label>Chức vụ:</label>
+  <input type="text" id="position" style="width: 100%;">
+</div>
+
+<button onclick="generate()">Tạo ảnh</button>
+
+<br><br>
+<canvas id="canvas" width="1080" height="1080" style="border:1px solid #ddd;"></canvas>
+
+<script>
+function generate() {
+  const canvas = document.getElementById("canvas");
+  const ctx = canvas.getContext("2d");
+  const imgInput = document.getElementById("photo").files[0];
+
+  if (!imgInput) return alert("Chọn ảnh trước đã!");
+
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    const img = new Image();
+    img.onload = () => {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.drawImage(img, 0, 0, 1080, 1080);
+
+      ctx.font = "50px sans-serif";
+      ctx.fillStyle = "white";
+      ctx.fillText(document.getElementById("name").value, 50, 1000);
+
+      ctx.font = "40px sans-serif";
+      ctx.fillText(document.getElementById("position").value, 50, 1050);
+    };
+    img.src = e.target.result;
+  };
+  reader.readAsDataURL(imgInput);
+}
+</script>
+
+</body>
+</html>
